@@ -1,0 +1,4 @@
+interface:
+  display_name: "launch control"
+  short_description: "plan-first shipping with reviewer gates"
+  default_prompt: "use $launch-control to ship this project from a written plan with reviewed pr-sized blocks."
