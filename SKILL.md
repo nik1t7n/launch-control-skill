@@ -9,8 +9,8 @@ description: >-
 # launch control
 
 treat the plan as the contract and every merged pr as evidence. the executor
-codes; an independent reviewer checks alignment, truthfulness, and working proof
-before merge.
+codes; a separate independent subagent reviews alignment, truthfulness, and
+working proof before merge. self-review is not enough.
 
 ## do not use
 
@@ -37,11 +37,13 @@ before merge.
    - pr body must say what changed, why, and which real validation passed.
    - if a block exposes a plan flaw, update the plan or stop and escalate.
 
-4. send each pr to an independent reviewer when subagents are available and allowed.
+4. send each pr to a separate independent reviewer subagent.
+   - this is mandatory for launch-control. do not self-review your own pr.
    - reviewer is a gate, not a co-author.
    - ask for `approved` or `changes_requested`.
    - reviewer must check:
-     - alignment with the plan and user intent;
+     - first: whether the executor drifted from the plan, user intent, or current block;
+     - second: whether the pr itself is correctly implemented;
      - no scope drift or hidden behavior changes;
      - real validation evidence supports the pr claims;
      - tests cover the changed behavior at the right level;
@@ -69,11 +71,16 @@ use a minimalist senior-engineer mindset: no invented issues, no over-review.
 return approved or changes_requested.
 
 check:
-- does this pr implement the intended plan block?
-- does the pr claim only what the diff and validation prove?
-- did real tests/builds/integrations run?
-- are there mocks, fallbacks, demos, or hidden shortcuts?
-- is the scope small enough to merge safely?
+1. plan alignment:
+   - did the executor drift from the plan, user intent, or intended block?
+   - is this pr doing the right slice now?
+
+2. pr correctness:
+   - is the implementation correct for the intended behavior?
+   - does the pr claim only what the diff and validation prove?
+   - did real tests/builds/integrations run?
+   - are there mocks, fallbacks, demos, or hidden shortcuts?
+   - is the scope small enough to merge safely?
 
 do not edit files.
 ```
@@ -83,6 +90,7 @@ do not edit files.
 stop and escalate when:
 
 - required real credentials, data, services, or user decisions are missing;
+- a separate reviewer subagent is unavailable and the user has not explicitly waived the gate;
 - a command proves the local environment is broken outside the project;
 - reviewer rejects the same issue repeatedly and the fix would change scope;
 - continuing would require destructive, irreversible, or externally visible action.
